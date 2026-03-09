@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MIT Thrissur Goa Trip</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Original+Surfer&family=Seaweed+Script&display=swap');
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui;
+scroll-behavior:smooth;
+font-family: "Original Surfer", sans-serif;
+}
+
+body{
+
+background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+
+position:fixed;
+top:0;
+width:100%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:14px 40px;
+
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(10px);
+
+z-index:1000;
+}
+
+nav h1{
+font-size:20px;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffd54f;
+}
+
+/* sections */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:100px 20px;
+}
+
+/* HERO */
+
+.card{
+
+max-width:450px;
+padding:30px;
+border-radius:20px;
+
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(12px);
+
+text-align:center;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+.tripTitle{
+font-size:32px;
+font-weight:800;
+}
+
+.subtitle{
+margin-top:10px;
+}
+
+.timer{
+font-size:40px;
+margin-top:15px;
+font-weight:700;
+}
+
+.musicBtn{
+
+margin-top:20px;
+padding:12px 24px;
+
+border:none;
+border-radius:12px;
+
+background:#ffd54f;
+
+font-weight:bold;
+cursor:pointer;
+}
+
+/* trip start screen */
+
+.startScreen{
+
+display:none;
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100vh;
+
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+}
+
+.startScreen h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+.startScreen h2{
+font-size:28px;
+margin-bottom:5px;
+}
+
+.goBtn{
+
+margin-top:30px;
+
+padding:14px 30px;
+
+border:none;
+border-radius:12px;
+
+background:#ffd54f;
+
+font-size:18px;
+font-weight:bold;
+
+cursor:pointer;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px){
+
+nav{
+padding:12px 18px;
+flex-direction:column;
+gap:8px;
+}
+
+nav h1{
+font-size:18px;
+}
+
+nav ul{
+gap:12px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+nav a{
+font-size:14px;
+}
+
+section{
+padding:120px 15px;
+}
+
+/* card */
+
+.card{
+width:90%;
+padding:22px;
+}
+
+.tripTitle{
+font-size:24px;
+}
+
+.subtitle{
+font-size:14px;
+}
+
+.timer{
+font-size:28px;
+}
+
+/* button */
+
+.musicBtn{
+padding:10px 18px;
+font-size:14px;
+}
+
+/* start screen */
+
+.startScreen h1{
+font-size:38px;
+}
+
+.startScreen h2{
+font-size:20px;
+}
+
+.startScreen h3{
+font-size:16px;
+}
+
+.goBtn{
+font-size:16px;
+padding:12px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h1>🌴 Goa Trip</h1>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="gallary.html">Gallery</a></li>
+<li><a href="upload.html">Upload</a></li>
+<li><a href="info.html">Info</a></li>
+
+</ul>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="card">
+
+<div class="tripTitle">🌴 GOA TRIP</div>
+
+<div class="subtitle">
+
+Department of Computer Engineering<br>
+MTI Thrissur
+
+</div>
+
+<div class="subtitle">
+
+Departing from Thrissur at 8:00 PM 🚆
+
+</div>
+
+<div class="timer" id="timer">
+Loading...
+</div>
+
+<button class="musicBtn" onclick="toggleMusic()">
+
+🎵 Play Music
+
+</button>
+
+</div>
+
+<div id="tripStart" class="startScreen" style="display: none;">
+
+<h1>🌴 GOA TRIP</h1>
+
+<h2>Department of Computer Engineering</h2>
+
+<h3>MTI Thrissur</h3>
+
+<a href="gallary.html">
+<button class="goBtn">📸 View Trip Gallery</button>
+</a>
+
+</div>
+
+</section>
+
+
+
+<div class="wave"></div>
+<div class="wave wave2"></div>
+
+<audio id="music" loop>
+
+<source src="Dooreyo.mp3">
+
+</audio>
+
+<script>
+
+/* TIMER */
+
+function updateTimer(){
+
+const now=new Date()
+
+const target=new Date()
+target.setHours(20,0,0,0)
+
+const diff=target-now
+
+if(diff<=0){
+
+document.querySelector(".card").style.display="none"
+
+document.getElementById("tripStart").style.display="flex"
+
+return
+
+}
+
+const h=Math.floor(diff/(1000*60*60))
+const m=Math.floor((diff%(1000*60*60))/(1000*60))
+const s=Math.floor((diff%(1000*60))/1000)
+
+document.getElementById("timer").innerHTML=
+
+h+"h "+m+"m "+s+"s"
+
+}
+
+setInterval(updateTimer,1000)
+updateTimer()
+
+
+/* MUSIC */
+
+let playing=false
+
+function toggleMusic(){
+
+const music=document.getElementById("music")
+
+if(!playing){
+music.play()
+playing=true
+}else{
+music.pause()
+playing=false
+}
+
+}
+
+
+/* upload */
+
+
+</script>
+
+</body>
+</html>

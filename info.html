@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Goa Trip Information</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Original+Surfer&family=Seaweed+Script&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Original Surfer", sans-serif;
+}
+
+/* NAVBAR */
+
+nav{
+
+position:fixed;
+top:0;
+width:100%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:14px 40px;
+
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(10px);
+
+z-index:1000;
+}
+
+nav h1{
+font-size:20px;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffd54f;
+}
+
+/* sections */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:100px 20px;
+}
+
+
+body{
+background:#0c1e2a;
+color:white;
+overflow-x:hidden;
+}
+
+/* HERO */
+
+.hero{
+
+height:90vh;
+
+background:
+
+url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:60px;
+letter-spacing:4px;
+
+}
+
+.hero p{
+
+font-family:"Seaweed Script",cursive;
+font-size:28px;
+margin-top:10px;
+
+}
+
+/* timeline */
+
+.section{
+
+padding:70px 20px;
+text-align:center;
+
+}
+
+.section h2{
+
+font-size:40px;
+margin-bottom:40px;
+
+}
+
+.timeline{
+
+max-width:900px;
+margin:auto;
+
+display:grid;
+gap:30px;
+
+}
+
+.day{
+
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+
+transition:0.3s;
+
+cursor:pointer;
+
+}
+
+.day:hover{
+
+transform:scale(1.05);
+background:rgba(255,255,255,0.15);
+
+}
+
+.day h3{
+
+font-size:24px;
+margin-bottom:10px;
+
+}
+
+.day ul{
+
+list-style:none;
+line-height:1.8;
+
+}
+
+/* activities */
+
+.activities{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+
+max-width:900px;
+margin:auto;
+
+}
+
+.activity{
+
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:15px;
+
+transition:0.3s;
+
+}
+
+.activity:hover{
+
+transform:translateY(-10px);
+
+}
+
+/* cards */
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+
+max-width:900px;
+margin:auto;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+
+}
+
+.card h3{
+
+margin-bottom:15px;
+color:#ffd54f;
+
+}
+
+.card ul{
+
+line-height:1.8;
+list-style:none;
+
+}
+
+/* footer */
+
+footer{
+
+text-align:center;
+padding:40px 20px;
+background:#08131b;
+
+}
+
+/* mobile */
+
+@media(max-width:600px){
+
+.hero h1{
+font-size:38px;
+}
+
+.hero p{
+font-size:22px;
+}
+
+.section h2{
+font-size:30px;
+}
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width:600px){
+
+/* navbar */
+
+nav{
+padding:12px 18px;
+flex-direction:column;
+gap:8px;
+}
+
+nav h1{
+font-size:18px;
+}
+
+nav ul{
+gap:12px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+nav a{
+font-size:14px;
+}
+
+/* body spacing */
+
+body{
+padding-top:80px;
+}
+
+/* hero */
+
+.hero{
+height:70vh;
+padding:20px;
+}
+
+.hero h1{
+font-size:36px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+/* section */
+
+.section{
+padding:50px 15px;
+}
+
+.section h2{
+font-size:28px;
+margin-bottom:25px;
+}
+
+/* timeline */
+
+.timeline{
+gap:20px;
+}
+
+.day{
+padding:18px;
+}
+
+.day h3{
+font-size:20px;
+}
+
+.day ul{
+font-size:14px;
+}
+
+/* activities */
+
+.activities{
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.activity{
+font-size:14px;
+padding:15px;
+}
+
+/* trip cards */
+
+.cards{
+grid-template-columns:1fr;
+gap:20px;
+}
+
+.card{
+padding:20px;
+}
+
+.card h3{
+font-size:20px;
+}
+
+.card ul{
+font-size:14px;
+}
+
+/* footer */
+
+footer{
+font-size:14px;
+padding:25px 10px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+<nav>
+
+<h1>🌴 Goa Trip</h1>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="gallary.html">Gallery</a></li>
+<li><a href="upload.html">Upload</a></li>
+<li><a href="info.html">Info</a></li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>🌴 GOA TRIP</h1>
+
+<p>Department of Computer Engineering – MIT Thrissur</p>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="section">
+
+<h2>Trip Timeline</h2>
+
+<div class="timeline">
+
+<div class="day">
+
+<h3>Day 1 – Departure</h3>
+
+<ul>
+<li>🚆 Departure from Thrissur Railway Station</li>
+<li>Journey towards Goa</li>
+</ul>
+
+</div>
+
+<div class="day">
+
+<h3>Day 2 – North Goa</h3>
+
+<ul>
+<li>Arrival at Madgaon Station</li>
+<li>Hotel check-in</li>
+<li>Aguada Fort</li>
+<li>Anjuna Beach</li>
+<li>Baga Beach</li>
+<li>Vagator Beach</li>
+<li>DJ Party Night</li>
+</ul>
+
+</div>
+
+<div class="day">
+
+<h3>Day 3 – Grand Island Tour</h3>
+
+<ul>
+<li>Water Activities</li>
+<li>Banana Ride</li>
+<li>Jet Ski</li>
+<li>Parasailing</li>
+<li>Scuba Diving</li>
+<li>Speed Boat</li>
+</ul>
+
+</div>
+
+<div class="day">
+
+<h3>Day 4 – South Goa</h3>
+
+<ul>
+<li>Miramar Beach</li>
+<li>Dona Paula</li>
+<li>Basilica of Bom Jesus</li>
+<li>Panaji Cruise</li>
+<li>Panaji Market</li>
+</ul>
+
+</div>
+
+<div class="day">
+
+<h3>Day 5 – Return</h3>
+
+<ul>
+<li>Return journey</li>
+<li>Arrival at home town</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ACTIVITIES -->
+
+<section class="section">
+
+<h2>Activities</h2>
+
+<div class="activities">
+
+<div class="activity">🏄 Jet Ski</div>
+<div class="activity">🪂 Parasailing</div>
+<div class="activity">🚤 Speed Boat</div>
+<div class="activity">🤿 Scuba Diving</div>
+<div class="activity">🍹 Beach Party</div>
+<div class="activity">🏖 Beach Walk</div>
+
+</div>
+
+</section>
+
+<!-- INCLUSION / EXCLUSION -->
+
+<section class="section">
+
+<h2>Trip Details</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Included</h3>
+
+<ul>
+
+<li>Hotel Stay</li>
+<li>Pickup & Drop</li>
+<li>Breakfast Lunch Dinner</li>
+<li>Toll & Parking</li>
+<li>First Aid</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Not Included</h3>
+
+<ul>
+
+<li>Extra Entry Tickets</li>
+<li>Extra Activities</li>
+<li>Personal Expenses</li>
+<li>Unplanned Travel Delays</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+🌴 MIT Thrissur Goa Trip Website
+
+</footer>
+
+</body>
+</html>
